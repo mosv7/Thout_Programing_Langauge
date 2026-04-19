@@ -1,0 +1,10 @@
+int x = 10;
+int y = 20;
+int result = x + y;
+print("Result:", result);
+
+if (result > 25) {
+    print("Big number!");
+} else {
+    print("Small number.");
+}

@@ -1,0 +1,114 @@
+// ================================================
+//  sample.lang  -  exercises every grammar rule
+// ================================================
+
+
+// -----------------------------------------------
+//  1. DECLARATION STATEMENTS
+// -----------------------------------------------
+
+int    age    = 20;
+float  gpa    = 3.75;
+string name   = "Alice";
+bool   passed = true;
+int    counter = 0;
+
+
+// -----------------------------------------------
+//  2. ASSIGNMENT STATEMENTS
+// -----------------------------------------------
+
+age   = 21;
+gpa  += 0.1;
+age  -= 1;
+counter++;
+
+
+// -----------------------------------------------
+//  3. IF / IF-ELSE / ELSE-IF CHAIN
+// -----------------------------------------------
+
+int score = 85;
+string grade = "?";
+
+if (score >= 90) {
+    grade = "A";
+} else if (score >= 80) {
+    grade = "B";
+} else if (score >= 70) {
+    grade = "C";
+} else {
+    grade = "F";
+}
+
+print("Grade for", score, "->", grade);
+
+
+// -----------------------------------------------
+//  4a. FOR LOOP  (classic)
+// -----------------------------------------------
+
+print("--- Classic for ---");
+int sum = 0;
+for (int i = 1; i <= 5; i++) {
+    sum += i;
+}
+print("Sum 1..5 =", sum);
+
+
+// -----------------------------------------------
+//  4b. FOR-RANGE  (bonus form 1)
+// -----------------------------------------------
+
+print("--- For-range (step 2) ---");
+for (i = 1 to 9 step 2) {
+    print(i);
+}
+
+
+// -----------------------------------------------
+//  4c. FOR-EACH  (bonus form 2)
+// -----------------------------------------------
+
+list numbers = [10, 20, 30, 40, 50];
+print("--- For-each ---");
+for (int item in numbers) {
+    print("item:", item);
+}
+
+
+// -----------------------------------------------
+//  5. METHOD DECLARATION + CALLING
+// -----------------------------------------------
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int factorial(int n) {
+    if (n <= 1) {
+        return 1;
+    }
+    return n * factorial(n - 1);
+}
+
+void greet(string who) {
+    print("Hello,", who);
+}
+
+float computeGPA(float base, float bonus) {
+    float result = base + bonus;
+    return result;
+}
+
+int total   = add(10, 32);
+print("add(10, 32) =", total);
+
+int fact5   = factorial(5);
+print("factorial(5) =", fact5);
+
+greet("Bob");
+
+float newGPA = computeGPA(3.5, 0.25);
+print("computeGPA(3.5, 0.25) =", newGPA);
+print("counter after ++ =", counter);

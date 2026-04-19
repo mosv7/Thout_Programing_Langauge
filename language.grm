@@ -1,0 +1,170 @@
+"Name"     = 'MyLang'
+"Author"   = 'Student'
+"Version"  = '1.0'
+"About"    = 'Grammar covering Declaration, Assignment, If/Else, For loops, Methods'
+
+"Start Symbol" = <Program>
+
+! ===========================
+!        TERMINALS
+! ===========================
+
+{Letter}      = {a-z} + {A-Z}
+{Digit}       = {0-9}
+{AlphaNum}    = {Letter} + {Digit} + [_]
+
+Identifier    = {Letter} {AlphaNum}*
+IntLiteral    = {Digit}+
+FloatLiteral  = {Digit}+ '.' {Digit}+
+StringLiteral = '"' {Printable}* '"'
+BoolLiteral   = 'true' | 'false'
+
+! ===========================
+!     COMMENTS (ignored)
+! ===========================
+
+Comment Line  = '//'
+Comment Start = '/*'
+Comment End   = '*/'
+
+! ===========================
+!        GRAMMAR RULES
+! ===========================
+
+<Program>     ::= <StmtList>
+
+<StmtList>    ::= <Stmt> <StmtList>
+               |
+
+<Stmt>        ::= <DeclStmt>
+               |  <AssignStmt>
+               |  <IfStmt>
+               |  <ForStmt>
+               |  <ForEachStmt>
+               |  <ForRangeStmt>
+               |  <MethodDecl>
+               |  <MethodCallStmt>
+               |  <ReturnStmt>
+
+! ===========================
+!   1. DECLARATION STATEMENT
+! ===========================
+
+<DeclStmt>    ::= <Type> Identifier ';'
+               |  <Type> Identifier '=' <Expr> ';'
+
+<Type>        ::= 'int'
+               |  'float'
+               |  'string'
+               |  'bool'
+               |  'void'
+
+! ===========================
+!   2. ASSIGNMENT STATEMENT
+! ===========================
+
+<AssignStmt>  ::= Identifier '='  <Expr> ';'
+               |  Identifier '+=' <Expr> ';'
+               |  Identifier '-=' <Expr> ';'
+               |  Identifier '*=' <Expr> ';'
+               |  Identifier '/=' <Expr> ';'
+               |  Identifier '++' ';'
+               |  Identifier '--' ';'
+
+! ===========================
+!   3. IF / IF-ELSE STATEMENT
+! ===========================
+
+<IfStmt>      ::= 'if' '(' <Condition> ')' <Block>
+               |  'if' '(' <Condition> ')' <Block> 'else' <Block>
+               |  'if' '(' <Condition> ')' <Block> 'else' <IfStmt>
+
+<Condition>   ::= <Expr> <RelOp> <Expr>
+               |  <Expr>
+
+<RelOp>       ::= '==' | '!=' | '<' | '>' | '<=' | '>='
+
+! ===========================
+!   4a. FOR LOOP  (classic)
+! ===========================
+
+<ForStmt>     ::= 'for' '(' <ForInit> ';' <Condition> ';' <ForUpdate> ')' <Block>
+
+<ForInit>     ::= <Type> Identifier '=' <Expr>
+               |  Identifier '=' <Expr>
+               |
+
+<ForUpdate>   ::= Identifier '++'
+               |  Identifier '--'
+               |  Identifier '+=' <Expr>
+               |  Identifier '-=' <Expr>
+
+! ===========================
+!   4b. FOR-EACH  (bonus)
+! ===========================
+
+<ForEachStmt> ::= 'for' '(' <Type> Identifier 'in' Identifier ')' <Block>
+
+! ===========================
+!   4c. FOR-RANGE  (bonus)
+! ===========================
+
+<ForRangeStmt> ::= 'for' '(' Identifier '=' <Expr> 'to' <Expr> ')' <Block>
+                |  'for' '(' Identifier '=' <Expr> 'to' <Expr> 'step' <Expr> ')' <Block>
+
+! ===========================
+!   5. METHOD DECLARATION
+! ===========================
+
+<MethodDecl>  ::= <Type> Identifier '(' <ParamList> ')' <Block>
+
+<ParamList>   ::= <Param>
+               |  <ParamList> ',' <Param>
+               |
+
+<Param>       ::= <Type> Identifier
+
+! ===========================
+!   6. METHOD CALL
+! ===========================
+
+<MethodCallStmt> ::= Identifier '(' <ArgList> ')' ';'
+
+<ArgList>     ::= <Expr>
+               |  <ArgList> ',' <Expr>
+               |
+
+! ===========================
+!   7. RETURN STATEMENT
+! ===========================
+
+<ReturnStmt>  ::= 'return' <Expr> ';'
+               |  'return' ';'
+
+! ===========================
+!   EXPRESSIONS
+! ===========================
+
+<Expr>        ::= <Expr> '+' <Term>
+               |  <Expr> '-' <Term>
+               |  <Term>
+
+<Term>        ::= <Term> '*' <Factor>
+               |  <Term> '/' <Factor>
+               |  <Term> '%' <Factor>
+               |  <Factor>
+
+<Factor>      ::= '(' <Expr> ')'
+               |  Identifier '(' <ArgList> ')'
+               |  Identifier
+               |  IntLiteral
+               |  FloatLiteral
+               |  StringLiteral
+               |  BoolLiteral
+               |  '-' <Factor>
+
+! ===========================
+!   BLOCK
+! ===========================
+
+<Block>       ::= '{' <StmtList> '}'
