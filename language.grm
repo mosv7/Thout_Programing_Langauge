@@ -1,5 +1,5 @@
 "Name"     = 'MyLang'
-"Author"   = 'Student'
+"Author"   = 'Mohamed Mosa'
 "Version"  = '1.0'
 "About"    = 'Grammar covering Declaration, Assignment, If/Else, For loops, Methods'
 
@@ -100,13 +100,13 @@ Comment End   = '*/'
                |  Identifier '-=' <Expr>
 
 ! ===========================
-!   4b. FOR-EACH  (bonus)
+!   4b. FOR-EACH  
 ! ===========================
 
 <ForEachStmt> ::= 'for' '(' <Type> Identifier 'in' Identifier ')' <Block>
 
 ! ===========================
-!   4c. FOR-RANGE  (bonus)
+!   4c. FOR-RANGE  `
 ! ===========================
 
 <ForRangeStmt> ::= 'for' '(' Identifier '=' <Expr> 'to' <Expr> ')' <Block>
